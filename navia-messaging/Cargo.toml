@@ -1,0 +1,33 @@
+[package]
+name = "navia-messaging"
+version = "5.0.1"
+edition = "2021"
+authors = ["The Nyx Chat authors"]
+description = "Messaging presets, DID resolver and Askar-backed store on top of navia-didcomm"
+license = "Apache-2.0"
+repository = "https://github.com/nyxchat-co/navia-didcomm"
+publish = false
+
+[[example]]
+name = 'basic'
+
+[dependencies]
+navia-didcomm = { path = ".." }
+askar-storage = { git = "https://github.com/openwallet-foundation/askar.git", tag = "v0.4.5", features = ["postgres"] }
+async-trait = "0.1"
+# `arbitrary_precision` keeps a JSON number as written; the mediator re-serialises forwards and
+# budgets their size on it, so every consumer gets it from here.
+serde_json = { version = "1.0", features = ["arbitrary_precision"] }
+serde = { version = "1.0", features = ["derive"] }
+did-peer = "0.7.5"
+affinidi-did-resolver-cache-sdk = { version = "0.8.57", default-features = false, features = ["local"] }
+anyhow = "1.0"
+thiserror = "2.0"
+affinidi-did-common = "0.4.10"
+bs58 = "0.5.1"
+base64 = "0.22.1"
+p256 = "0.13.2"
+p384 = "0.13.1"
+
+[dev-dependencies]
+tokio = { version = "1.47", features = ["rt", "rt-multi-thread", "macros"] }

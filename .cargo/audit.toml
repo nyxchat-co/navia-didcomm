@@ -1,0 +1,47 @@
+[advisories]
+ignore = [
+    # No fixed release on the line askar-crypto 0.3.7 can use (2026-12-08): the fix is in
+    # crypto-bigint 0.7.9, on the RustCrypto 0.14 line. crypto-bigint 0.5.5 is held by
+    # elliptic-curve 0.13 alone (k256, p256, p384 under askar-crypto 0.3.7,
+    # affinidi-secrets-resolver 0.4.0 and navia-messaging).
+    # No long-term secret reaches it: every DID this stack mints has an Ed25519 verification key
+    # and an X25519 key-agreement key (navia-didcomm 5.0.0), both on curve25519-dalek. What is
+    # left on these curves is a peer's public P-256 or P-384 Multikey, decompressed to a JWK,
+    # and the one-time key of an anoncrypt frame to such a peer.
+    # Drop this entry when nothing in the lock holds elliptic-curve 0.13.
+    "RUSTSEC-2026-0387", # crypto-bigint 0.5: timing variability in constant-time operations
+
+    # No fixed release on the 4.x line (2026-12-05). The bug is in the AVX-512 backend of
+    # curve25519-dalek 4.1.3, which is compiled only with the opt-in
+    # `--cfg curve25519_dalek_backend="simd"` on x86_64 with avx512ifma; no build here sets
+    # it, so the serial backend runs. askar-crypto 0.3.7, ed25519-dalek 2 and x25519-dalek 2
+    # require ^4. Drop this entry when askar-crypto moves to the dalek 5 line.
+    "RUSTSEC-2026-0620", # curve25519-dalek 4.1: scalar multiplication bug in AVX-512 backend
+
+    # No fixed release reachable without forking askar (2026-12-07). The fix is libsqlite3-sys
+    # 0.39, which bundles SQLite 3.54; sqlx-sqlite 0.8.6 requires ^0.30.1, and the only askar
+    # release on sqlx 0.9 is the 0.6.0-dev line, which also needs askar-crypto 0.5 and Rust 1.94.
+    # The bug returns stale page-cache bytes only when a process opens a database together with
+    # a sibling -wal file of a different page size, written by a third party. navia-messaging
+    # opens only the path its caller names, the database that its own provision call created;
+    # nothing here downloads, imports or restores a database or a -wal file, so the pair is
+    # present only if an attacker can already write into the app's private storage directory.
+    # Drop this entry when askar-storage moves to sqlx 0.9.
+    "RUSTSEC-2026-0459", # libsqlite3-sys 0.30: uninitialized memory read via crafted -wal file
+
+    # Unmaintained, dev-only (2026-12-05): pin-utils comes through futures-util under
+    # criterion (benchmarks) and is not part of the shipped library.
+    "RUSTSEC-2026-0441", # pin-utils unmaintained
+
+    # Ignored for navia-messaging (askar-storage, did-peer and their transitive crates), kept
+    # from its former repository. Each has no fixed release in the dependency chain.
+    "RUSTSEC-2022-0040", # owning_ref: soundness issues, via json-ld-context-processing
+    "RUSTSEC-2024-0370", # proc-macro-error: unmaintained
+    "RUSTSEC-2021-0093", # pnet_datalink: unexpected panic, via libp2p-mdns
+    "RUSTSEC-2021-0127", # serde_cbor: unmaintained, used by askar-storage
+    "RUSTSEC-2023-0071", # rsa: Marvin attack timing, via ssi-jws and sqlx-mysql
+    "RUSTSEC-2024-0363", # sqlx: binary protocol misinterpretation, askar-storage locks sqlx 0.7
+    "RUSTSEC-2025-0055", # tracing-subscriber: ANSI escape sequences
+    "RUSTSEC-2024-0388", # derivative: unmaintained, via ssi-verification-methods
+    "RUSTSEC-2024-0436", # paste: unmaintained, via sqlx-core
+]

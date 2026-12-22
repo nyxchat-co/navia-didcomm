@@ -1,0 +1,18 @@
+navia-didcomm
+Copyright 2025-2026 Nyx Chat D.O.O.
+
+This product includes software developed by DSR Corporation and SICPA: didcomm-rust
+(https://github.com/sicpa-dlab/didcomm-rust), released under the Apache License 2.0. Its authors
+include Vyacheslav Gudkov, Andrey Kononykhin, Artem Ivanov, Nikita Spivachuk, Alexander
+Shcherbakov, Alexander Shenshin and Denis Rybas.
+
+Nyx Chat D.O.O. has modified this library since 2025: sealed-sender routing, message padding, time
+checks, error kinds and dependency updates. The files in this repository differ from
+didcomm-rust.
+
+The crate in `navia-messaging/` is original work of Nyx Chat D.O.O., released under the Apache
+License 2.0.
+
+The names "Nyx" and "Navia" are not covered by the licence. See `TRADEMARKS.md`.
+
+The dependencies of the crates keep their own licences; `cargo metadata` lists them.
