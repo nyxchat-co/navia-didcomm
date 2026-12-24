@@ -21,7 +21,7 @@ jobs:
   # Quick checks that should fail fast
   quick-checks:
     name: Quick Checks
-    runs-on: ${{ vars.RUNNER_LINUX_ARM64 || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -63,7 +63,7 @@ jobs:
   # Every unit, integration, error diagnostics and doc test of both crates, in one build
   rust-tests:
     name: Rust Tests
-    runs-on: ${{ vars.RUNNER_LINUX_ARM64 || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 45
     needs: quick-checks
     steps:
@@ -99,7 +99,7 @@ jobs:
 
   security-checks:
     name: Security Checks
-    runs-on: ${{ vars.RUNNER_LINUX_ARM64 || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -122,7 +122,7 @@ jobs:
   # Public-repo hygiene: no secret, no denied file, no tool trailer in a commit message
   hygiene:
     name: Hygiene
-    runs-on: ${{ vars.RUNNER_LINUX_ARM64 || 'ubuntu-24.04-arm' }}
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
